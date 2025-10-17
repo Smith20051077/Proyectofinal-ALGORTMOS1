@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Control de Visitas Institucional</title>
+   
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img id="logoUnicla" src="unicla.webp" alt="Logo">
+        <h2>Control de Visitas Institucional</h2>
+    </div>
+    <div class="hora" id="horaActual">--:--:--</div>
+    <button id="modoOscuroBtn" onclick="toggleModoOscuro()">🌙 Modo Oscuro</button>
+</header>
+
+<style>
+  /* === VARIABLES DE COLOR === */
+:root {
+    --color-primario: #004aad;
+    --color-secundario: #007bff;
+    --color-fondo: #f4f6fa;
+    --color-blanco: #ffffff;
+    --color-texto: #333;
+    --color-exito: #2ecc71;
+    --color-error: #e74c3c;
+    --sombra: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* === MODO OSCURO === */
+.dark-mode {
+    --color-primario: #1e3a8a;
+    --color-secundario: #2563eb;
+    --color-fondo: #0f172a;
+    --color-blanco: #1e293b;
+    --color-texto: #e2e8f0;
+    --color-exito: #22c55e;
+    --color-error: #ef4444;
+    --sombra: 0 4px 15px rgba(255, 255, 255, 0.05);
+}
+
+/* === RESET GENERAL === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* === BODY === */
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* === HEADER === */
+header {
+    background: var(--color-primario);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    box-shadow: var(--sombra);
+    flex-wrap: wrap;
+}
+
+header .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+header img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+header h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+#horaActual {
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+/* === BOTÓN MODO OSCURO === */
+#modoOscuroBtn {
+    background: var(--color-secundario);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.3s;
+}
+
+#modoOscuroBtn:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+/* === CONTENEDOR PRINCIPAL === */
+.contenedor {
+    background: var(--color-blanco);
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: var(--sombra);
+    width: 90%;
+    max-width: 1000px;
+    transition: transform 0.2s ease;
+}
+
+.contenedor:hover {
+    transform: scale(1.01);
+}
+
+.contenedor h1 {
+    text-align: center;
+    color: var(--color-primario);
+    margin-bottom: 20px;
+}
+
+/* === FORMULARIO === */
+form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    width: 250px;
+    font-size: 16px;
+    transition: border 0.2s ease, background-color 0.3s;
+    background-color: var(--color-blanco);
+    color: var(--color-texto);
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--color-secundario);
+    box-shadow: 0 0 4px rgba(0, 123, 255, 0.3);
+}
+
+button {
+    padding: 10px 20px;
+    background-color: var(--color-secundario);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+/* === TABLA === */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    text-align: center;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+}
+
+th {
+    background-color: var(--color-primario);
+    color: white;
+    padding: 12px;
+    font-weight: 600;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+tr:hover {
+    background-color: rgba(0, 0, 255, 0.05);
+}
+
+/* === BOTONES DE ACCIÓN === */
+.boton-salida {
+    background-color: var(--color-exito);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.boton-salida:hover {
+    background-color: #27ae60;
+}
+
+.limpiar {
+    background-color: var(--color-error);
+}
+
+.limpiar:hover {
+    background-color: #c0392b;
+}
+
+/* === CONTADOR === */
+.contador {
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+    color: var(--color-primario);
+    margin: 15px 0;
+}
+
+/* === BOTONES INFERIORES === */
+.acciones {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.acciones button {
+    margin: 5px;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    form {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    input {
+        width: 90%;
+    }
+
+    table {
+        font-size: 14px;
+    }
+}
+/* === LOGO MODO OSCURO === */
+.dark-mode header img {
+    filter: brightness(1.2) contrast(1.1);
+}
+
+</style>
+
+    <div class="layout">
+        <!-- PANEL LATERAL -->
+        <aside class="panel">
+            <h3>📊 Estadísticas</h3>
+            <ul>
+                <li><strong>👥 Total de visitantes:</strong> <span id="totalVisitantes">0</span></li>
+                <li><strong>🚪 Actualmente dentro:</strong> <span id="personasDentro">0</span></li>
+                <li><strong>✅ Han salido:</strong> <span id="personasFuera">0</span></li>
+                <li><strong>📈 % de salidas:</strong> <span id="porcentajeSalida">0%</span></li>
+            </ul>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="contenedor">
+            <h1>Registro de Visitantes</h1>
+
+            <form id="formEntrada">
+                <input type="text" id="nombre" placeholder="Nombre del visitante" required>
+                <input type="text" id="motivo" placeholder="Motivo de la visita" required>
+                <button type="submit">Registrar Entrada</button>
+            </form>
+
+            <div class="contador" id="contador">Personas dentro: 0</div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Motivo</th>
+                        <th>Hora de Entrada</th>
+                        <th>Hora de Salida</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaVisitas"></tbody>
+            </table>
+
+            <div class="acciones">
+                <button onclick="mostrarHistorial()">📜 Ver Historial</button>
+                <button class="limpiar" onclick="borrarTodo()">🗑️ Limpiar Todo</button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // === CONTROL DE VISITAS ===
+        let visitantes = JSON.parse(localStorage.getItem("visitantes")) || [];
+
+        const formEntrada = document.getElementById("formEntrada");
+        const tablaVisitas = document.getElementById("tablaVisitas");
+        const contador = document.getElementById("contador");
+
+        const totalVisitantes = document.getElementById("totalVisitantes");
+        const personasDentro = document.getElementById("personasDentro");
+        const personasFuera = document.getElementById("personasFuera");
+        const porcentajeSalida = document.getElementById("porcentajeSalida");
+
+        formEntrada.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const nombre = document.getElementById("nombre").value.trim();
+            const motivo = document.getElementById("motivo").value.trim();
+
+            if (nombre && motivo) {
+                const horaEntrada = new Date().toLocaleTimeString();
+                visitantes.push({ nombre, motivo, horaEntrada, horaSalida: null });
+                guardarDatos();
+                formEntrada.reset();
+                actualizarTabla();
+            }
+        });
+
+        function registrarSalida(nombre) {
+            const visitante = visitantes.find(v => v.nombre === nombre && v.horaSalida === null);
+            if (visitante) {
+                visitante.horaSalida = new Date().toLocaleTimeString();
+                guardarDatos();
+                actualizarTabla();
+            }
+        }
+
+        function guardarDatos() {
+            localStorage.setItem("visitantes", JSON.stringify(visitantes));
+        }
+
+        function actualizarTabla() {
+            tablaVisitas.innerHTML = "";
+            visitantes.forEach(v => {
+                const fila = document.createElement("tr");
+                fila.innerHTML = `
+                    <td>${v.nombre}</td>
+                    <td>${v.motivo}</td>
+                    <td>${v.horaEntrada}</td>
+                    <td>${v.horaSalida || "Aún dentro"}</td>
+                    <td>
+                        ${v.horaSalida 
+                            ? "✔️"
+                            : `<button class="boton-salida" onclick="registrarSalida('${v.nombre}')">Registrar salida</button>`}
+                    </td>
+                `;
+                tablaVisitas.appendChild(fila);
+            });
+
+            const dentro = visitantes.filter(v => v.horaSalida === null).length;
+            const fuera = visitantes.filter(v => v.horaSalida !== null).length;
+            const total = visitantes.length;
+            const porcentaje = total ? ((fuera / total) * 100).toFixed(1) : 0;
+
+            contador.textContent = `Personas dentro: ${dentro}`;
+            totalVisitantes.textContent = total;
+            personasDentro.textContent = dentro;
+            personasFuera.textContent = fuera;
+            porcentajeSalida.textContent = `${porcentaje}%`;
+        }
+
+        function mostrarHistorial() {
+            let texto = "📜 HISTORIAL DE VISITAS:\n\n";
+            visitantes.forEach(v => {
+                texto += `${v.nombre} | Motivo: ${v.motivo} | Entrada: ${v.horaEntrada} | Salida: ${v.horaSalida || "Aún dentro"}\n`;
+            });
+            alert(texto);
+        }
+
+        function borrarTodo() {
+            if (confirm("¿Seguro que deseas eliminar todos los registros?")) {
+                visitantes = [];
+                localStorage.removeItem("visitantes");
+                actualizarTabla();
+            }
+        }
+
+        // === RELOJ EN TIEMPO REAL ===
+        function actualizarHora() {
+            const ahora = new Date();
+            document.getElementById("horaActual").textContent = ahora.toLocaleString();
+        }
+        setInterval(actualizarHora, 1000);
+        actualizarHora();
+
+  // === MODO OSCURO CON CAMBIO DE LOGO ===
+function toggleModoOscuro() {
+    const body = document.body;
+    const boton = document.getElementById("modoOscuroBtn");
+    const logo = document.getElementById("logoUnicla");
+
+    body.classList.toggle("dark-mode");
+    const oscuro = body.classList.contains("dark-mode");
+
+    // Cambiar texto del botón
+    boton.textContent = oscuro ? "☀️ Modo Claro" : "🌙 Modo Oscuro";
+
+    // Cambiar logo
+    // Si no existe versión dark, ajusta visualmente
+if (oscuro) {
+    logo.style.filter = "brightness(1.5) contrast(1.2)";
+} else {
+    logo.style.filter = "brightness(1) contrast(1)";
+}
+
+
+    // Guardar preferencia
+    localStorage.setItem("modoOscuro", oscuro);
+}
+
+// Mantener configuración al recargar
+window.addEventListener("DOMContentLoaded", () => {
+    const modoGuardado = localStorage.getItem("modoOscuro") === "true";
+    const logo = document.getElementById("logoUnicla");
+    const boton = document.getElementById("modoOscuroBtn");
+
+    if (modoGuardado) {
+        document.body.classList.add("dark-mode");
+        logo.src = "unicla_dark.webp";
+        boton.textContent = "☀️ Modo Claro";
+    }
+});
+
+// Mantener modo oscuro al recargar
+if (localStorage.getItem("modoOscuro") === "true") {
+    document.body.classList.add("dark-mode");
+    document.getElementById("modoOscuroBtn").textContent = "☀️ Modo Claro";
+}
+
+
+        // === MODO OSCURO AUTOMÁTICO ===
+        const hora = new Date().getHours();
+        if (hora >= 18 || hora < 6) {
+            document.body.classList.add("modo-oscuro");
+        }
+
+        actualizarTabla();
+    </script>
+</body>
+</html>
+
